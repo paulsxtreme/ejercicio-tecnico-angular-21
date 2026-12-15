@@ -1,0 +1,147 @@
+
+
+
+<div class="principal">
+  <div class="form">
+    <a href="http://localhost:4200/"><span class="material-symbols-outlined">
+      undo
+    </span></a>
+    <h1>Formulario de Registro</h1>
+    <form (ngSubmit)="registrarDatos()">
+      <div class="form-grid">
+        <div>
+          <label for="id">Id</label>
+          <input
+            type="text"
+            id="id"
+            name="id"
+            required
+            minlength="3"
+            maxlength="10"
+            [(ngModel)]="product.id"
+            [ngModelOptions]="{ standalone: true }"
+            placeholder="Ingrese el id max. 10 caracteres."
+            />
+            @if (showErrors && (!product.id || product.id.length < 3 || product.id.length > 10)) {
+              <div style="color:red;">
+                El id debe tener entre 3 y 10 caracteres.
+              </div>
+            }
+            @if (showErrors && idExiste) {
+              <div style="color:red;">
+                El id ya existe
+              </div>
+            }
+          </div>
+
+          <!-- Nombre -->
+          <div>
+            <label for="nombre">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              minlength="5"
+              maxlength="100"
+              [(ngModel)]="product.nombre"
+              [ngModelOptions]="{ standalone: true }"
+              placeholder="Ingrese el nombre."
+              />
+              @if (showErrors && (product.nombre.length < 5 || product.nombre.length > 100)) {
+                <div style="color:red;">
+                  El nombre debe tener entre 5 y 100 caracteres.
+                </div>
+              }
+            </div>
+
+            <!-- Descripción -->
+            <div>
+              <label for="description">Descripción</label>
+              <input
+                type="text"
+                id="description"
+                name="description"
+                required
+                minlength="10"
+                maxlength="200"
+                [(ngModel)]="product.description"
+                [ngModelOptions]="{ standalone: true }"
+                placeholder="La descripción del registro."
+                />
+                @if (showErrors && (product.description.length < 10 || product.description.length > 200)) {
+                  <div style="color:red;">
+                    La descripción debe tener entre 10 y 200 caracteres.
+                  </div>
+                }
+              </div>
+
+              <!-- Logo -->
+              <div>
+                <label for="logo">Logo url</label>
+                <input
+                  type="text"
+                  id="logo"
+                  name="logo"
+                  required
+                  [(ngModel)]="product.logo"
+                  [ngModelOptions]="{ standalone: true }"
+                  placeholder="imagen url .jpg, .png."
+                  />
+                  @if (showErrors && !product.logo) {
+                    <div style="color:red;">
+                      Necesita agregar la imagen url.
+                    </div>
+                  }
+                </div>
+
+                <!-- Fecha de Liberación -->
+                <div>
+                  <label for="fechaLib">Fecha Liberación</label>
+                  <input
+                    type="date"
+                    id="fechaLib"
+                    name="fechaLib"
+                    required
+                    [(ngModel)]="product.fechaLib"
+                    [ngModelOptions]="{ standalone: true }"
+                    />
+                    @if (showErrors && !validarFechaLiberacion) {
+                      <div style="color:red;">
+                        La fecha de liberación no puede ser anterior a hoy.
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Fecha de Revisión -->
+                  <div>
+                    <label for="fechaRev">Fecha Revisión</label>
+                    <input
+                      type="date"
+                      id="fechaRev"
+                      name="fechaRev"
+                      required
+                      [(ngModel)]="product.fechaRev"
+                      [ngModelOptions]="{ standalone: true }"
+                      />
+                      @if (showErrors && !validarFechaRevision) {
+                        <div style="color:red;">
+                          La fecha de revisión debe ser exactamente 1 año después de la liberación.
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <br />
+                  <div class="form-a">
+                    <button type="reset" class="reset-btn">Reiniciar</button>
+                    <button type="submit" class="enviar-btn">Enviar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="copyright">
+              &copy; 2025 <span id="year"></span> Banco Pichincha. Todos los derechos reservados.
+            </div>
+            <script>
+              document.getElementById("year").textContent = new Date().getFullYear();
+            </script>

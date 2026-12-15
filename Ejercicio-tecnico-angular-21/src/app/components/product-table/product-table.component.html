@@ -1,0 +1,116 @@
+<div class="outer-container">
+  <div class="segundoContenedor">
+    <div class="search-bar">
+      <input
+        type="text"
+        [placeholder]="traducciones.obtener('buscarRegistro')"
+        [ngModel]="textoBusqueda()"
+        (ngModelChange)="alCambiarTextoBusqueda($event)"
+      />
+    </div>
+    <div class="agregarclass">
+      <button class="botonAgregar" (click)="navegarAAgregar()">
+       {{ traducciones.obtener('agregar') }} <i class="fa fa-plus"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="tablaContenedor">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ traducciones.obtener('logo') }}</th>
+            <th>{{ traducciones.obtener('nombre') }}</th>
+            <th class="adaptable">
+              {{ traducciones.obtener('descripcion') }} <i class="fa fa-exclamation-circle"></i>
+            </th>
+            <th>{{ traducciones.obtener('fechaLiberacion') }} <i class="fa fa-exclamation-circle"></i></th>
+            <th>{{ traducciones.obtener('fechaRevision') }} <i class="fa fa-exclamation-circle"></i></th>
+            <th>{{ traducciones.obtener('acciones') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (producto of productosFiltrados(); track producto.id) {
+
+            <tr>
+              <td>
+                <img
+                  [src]="producto.logo"
+                  alt="{{ producto.nombre }} logo"
+                  width="32"
+                  height="32"
+                />
+              </td>
+              <td>{{ producto.nombre }}</td>
+              <td>{{ producto.description }}</td>
+              <td>{{ producto.fechaLib | date: "yyyy-MM-dd" }}</td>
+              <td>{{ producto.fechaRev | date: "yyyy-MM-dd" }}</td>
+              <td>
+                <div class="dropdown">
+                  <button class="dropdown-toggle">⋮</button>
+                  <div class="dropdown-menu">
+                    <button
+                      class="botonEditar"
+                      (click)="navegarAEditar(producto.id)"
+                      style="color: black"
+                    >
+                      {{ traducciones.obtener('editar') }}
+                    </button>
+                    <button
+                      class="botonEliminar"
+                      (click)="confirmarEliminacion(producto)"
+                    >
+                      {{ traducciones.obtener('eliminar') }}
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-size">
+      <label for="pageSize"></label>
+      <select
+        [ngModel]="cantidadRegistros()"
+        (ngModelChange)="alCambiarCantidadRegistros($event)"
+      >
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="15">15</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ventana emergente-->
+@if (mostrarModal) {
+  <div class="modal-backdrop">
+    <div class="modal">
+      <h1>
+        {{ traducciones.obtener('confirmarEliminacion') }}<br /><i
+          class="fa fa-trash"
+        ></i>
+      </h1>
+      <p>
+        "<strong class="ajusteAlerta">{{ productoAEliminar?.nombre }}</strong
+        >"
+      </p>
+      <div class="modal-buttons">
+        <button class="botonCancelar" (click)="cancelarEliminacion()">
+          {{ traducciones.obtener('cancelar') }} <i class="fa fa-ban"></i>
+        </button>
+        <button class="botonConfirmar" (click)="eliminarProducto()">
+          {{ traducciones.obtener('confirmar') }} <i class="fa fa-trash"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+}
+<div class="copyright">
+  © {{ anioActual }} Banco Pichincha.
+{{ traducciones.obtener('derechosReservados') }}
+</div>
