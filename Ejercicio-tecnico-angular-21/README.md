@@ -78,14 +78,17 @@ Abre una terminal en la carpeta del backend, instala dependencias y arranca el s
 ```bash
 npm install
 npm run start:dev
+```
 
 ## 📦 Instalación de app angular
 ### 2. Angular (`http://localhost:4200`)
 
 1. Instala las dependencias:
+```
 ```bash
 npm install
 npm start
+```
 
 
 
