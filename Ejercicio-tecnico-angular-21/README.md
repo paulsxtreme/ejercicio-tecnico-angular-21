@@ -86,7 +86,7 @@ npm run start:dev
 ```bash
 npm install
 npm start
-```
+
 
 
 ## 🧪 Validaciones Implementadas
