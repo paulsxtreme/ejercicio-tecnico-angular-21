@@ -85,7 +85,6 @@ npm run start:dev
 
 1. Instala las dependencias:
 ```
-```bash
 npm install
 npm start
 ```
