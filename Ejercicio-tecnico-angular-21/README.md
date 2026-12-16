@@ -70,26 +70,22 @@ El proyecto implementa los siguientes diseños:
 - [Otras dependencias específicas]
 ```
 
-## 📦 Instalación
+## 📦 Instalación y Ejecución
+
+### 1. Backend (`http://localhost:3002`)
+Abre una terminal en la carpeta del backend, instala dependencias y arranca el servidor en modo desarrollo[cite: 16]:
+
+```bash
+npm install
+npm run start:dev
+
+## 📦 Instalación de app angular
+### 2. Angular (`http://localhost:4200`)
 
 1. Instala las dependencias:
 ```bash
 npm install
-```
-
-2. Configura las variables de entorno:
-```bash
 npm start
-```
-
-3. Ejecutar api:
-```bash
-cd api
-```
-
-4. levantar api:
-```bash
-json-server --watch db.json --port 3012
 ```
 
 
