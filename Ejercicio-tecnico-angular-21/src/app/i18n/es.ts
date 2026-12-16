@@ -1,4 +1,5 @@
 export const ES = {
+  // Tabla y acciones generales
   buscarRegistro: 'Buscar registro',
   agregar: 'Agregar',
   logo: 'Logo',
@@ -12,5 +13,28 @@ export const ES = {
   cancelar: 'Cancelar',
   confirmar: 'Confirmar',
   confirmarEliminacion: '¿Estás seguro de que deseas eliminar el registro?',
-  derechosReservados: 'Todos los derechos reservados'
+  derechosReservados: 'Todos los derechos reservados',
+
+  // Formulario unificado (Agregar / Editar)
+  tituloRegistro: 'Formulario de Registro',
+  tituloEditar: 'Editar Registro',
+  volver: 'Volver',
+  reiniciar: 'Reiniciar',
+  enviar: 'Enviar',
+  guardar: 'Guardar',
+  placeholderId: 'Ingrese el id max. 10 caracteres.',
+  placeholderNombre: 'Ingrese el nombre.',
+  placeholderDescripcion: 'La descripción del registro.',
+  placeholderLogo: 'imagen url .jpg, .png.',
+  logoUrlLabel: 'Logo url',
+  errorIdLongitud: 'ID no válido! Debe tener entre 3 y 10 caracteres.',
+  errorIdExiste: 'El id ya existe.',
+  errorNombreLongitud: 'El nombre debe tener entre 5 y 100 caracteres.',
+  errorDescripcionLongitud: 'La descripción debe tener entre 10 y 200 caracteres.',
+  errorLogoRequerido: 'Este campo es requerido!',
+  errorFechaLiberacion: 'La fecha de liberación debe ser igual o posterior a hoy.',
+  errorFechaRevision: 'La fecha de revisión debe ser exactamente 1 año después de la liberación.',
+  errorCargarProducto: 'No se pudo cargar el producto para editar.',
+  errorCrearProducto: 'Ocurrió un error al crear el producto.',
+  errorActualizarProducto: 'Ocurrió un error al actualizar el producto.',
 };

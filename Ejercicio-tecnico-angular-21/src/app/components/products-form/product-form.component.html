@@ -1,0 +1,149 @@
+<div class="principal">
+  <div class="form">
+    <button
+      type="button"
+      class="material-symbols-outlined"
+      (click)="volver()"
+      [attr.aria-label]="traducciones.obtener('volver')"
+    >
+      <span class="material-symbols-outlined">undo</span>
+    </button>
+
+    <h2>
+      {{ isEditMode ? traducciones.obtener('tituloEditar') : traducciones.obtener('tituloRegistro') }}
+    </h2>
+
+    @if (errorMensaje) {
+      <div style="color: red; margin-bottom: 12px;">
+        {{ errorMensaje }}
+      </div>
+    }
+
+    <form (ngSubmit)="guardarFormulario()">
+      <div class="form-grid">
+        <!-- ID -->
+        <div>
+          <label for="id">{{ traducciones.obtener('nombre') === 'Name' ? 'Id' : 'Id' }}</label>
+          <input
+            type="text"
+            id="id"
+            name="id"
+            [(ngModel)]="formData.id"
+            [disabled]="isEditMode"
+            [placeholder]="traducciones.obtener('placeholderId')"
+          />
+          @if (showErrors && (!formData.id || formData.id.trim().length < 3 || formData.id.trim().length > 10)) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorIdLongitud') }}
+            </div>
+          }
+          @if (showErrors && !isEditMode && idExiste) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorIdExiste') }}
+            </div>
+          }
+        </div>
+
+        <!-- Nombre -->
+        <div>
+          <label for="nombre">{{ traducciones.obtener('nombre') }}</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            [(ngModel)]="formData.nombre"
+            [placeholder]="traducciones.obtener('placeholderNombre')"
+          />
+          @if (showErrors && (!formData.nombre || formData.nombre.trim().length < 5 || formData.nombre.trim().length > 100)) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorNombreLongitud') }}
+            </div>
+          }
+        </div>
+
+        <!-- Descripción -->
+        <div>
+          <label for="description">{{ traducciones.obtener('descripcion') }}</label>
+          <input
+            type="text"
+            id="description"
+            name="description"
+            [(ngModel)]="formData.description"
+            [placeholder]="traducciones.obtener('placeholderDescripcion')"
+          />
+          @if (showErrors && (!formData.description || formData.description.trim().length < 10 || formData.description.trim().length > 200)) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorDescripcionLongitud') }}
+            </div>
+          }
+        </div>
+
+        <!-- Logo -->
+        <div>
+          <label for="logo">{{ traducciones.obtener('logoUrlLabel') }}</label>
+          <input
+            type="text"
+            id="logo"
+            name="logo"
+            [(ngModel)]="formData.logo"
+            [placeholder]="traducciones.obtener('placeholderLogo')"
+          />
+          @if (showErrors && (!formData.logo || !formData.logo.trim())) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorLogoRequerido') }}
+            </div>
+          }
+        </div>
+
+        <!-- Fecha Liberación -->
+        <div>
+          <label for="fechaLib">{{ traducciones.obtener('fechaLiberacion') }}</label>
+          <input
+            type="date"
+            id="fechaLib"
+            name="fechaLib"
+            [ngModel]="formData.fechaLib"
+            (ngModelChange)="onFechaLiberacionChange($event)"
+          />
+          @if (showErrors && !validacionFechaLiberacion) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorFechaLiberacion') }}
+            </div>
+          }
+        </div>
+
+        <!-- Fecha Revisión -->
+        <div>
+          <label for="fechaRev">{{ traducciones.obtener('fechaRevision') }}</label>
+          <input
+            type="date"
+            id="fechaRev"
+            name="fechaRev"
+            [(ngModel)]="formData.fechaRev"
+          />
+          @if (showErrors && !validacionFechaRevision) {
+            <div style="color: red;">
+              {{ traducciones.obtener('errorFechaRevision') }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <br />
+
+      <div class="form-a">
+        @if (isEditMode) {
+          <button type="submit" class="enviar-btn">{{ traducciones.obtener('guardar') }}</button>
+          <button type="button" class="reset-btn" (click)="volver()">{{ traducciones.obtener('cancelar') }}</button>
+        } @else {
+          <button type="button" class="reset-btn" (click)="reiniciarFormulario()">{{ traducciones.obtener('reiniciar') }}</button>
+          <button type="submit" class="enviar-btn">{{ traducciones.obtener('enviar') }}</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="copyright">
+  &copy; {{ anioActual }} Banco Pichincha. {{ traducciones.obtener('derechosReservados') }}
+</div>

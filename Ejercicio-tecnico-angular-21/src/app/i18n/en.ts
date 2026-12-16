@@ -1,4 +1,5 @@
 export const EN = {
+
   buscarRegistro: 'Search record',
   agregar: 'Add',
   logo: 'Logo',
@@ -12,5 +13,27 @@ export const EN = {
   cancelar: 'Cancel',
   confirmar: 'Confirm',
   confirmarEliminacion: 'Are you sure you want to delete the record?',
-  derechosReservados: 'All rights reserved'
+  derechosReservados: 'All rights reserved',
+
+  tituloRegistro: 'Registration Form',
+  tituloEditar: 'Edit Record',
+  volver: 'Back',
+  reiniciar: 'Reset',
+  enviar: 'Submit',
+  guardar: 'Save',
+  placeholderId: 'Enter id max. 10 characters.',
+  placeholderNombre: 'Enter name.',
+  placeholderDescripcion: 'Record description.',
+  placeholderLogo: 'image url .jpg, .png.',
+  logoUrlLabel: 'Logo url',
+  errorIdLongitud: 'Invalid ID! Must be between 3 and 10 characters.',
+  errorIdExiste: 'ID already exists.',
+  errorNombreLongitud: 'Name must be between 5 and 100 characters.',
+  errorDescripcionLongitud: 'Description must be between 10 and 200 characters.',
+  errorLogoRequerido: 'This field is required!',
+  errorFechaLiberacion: 'Release date must be equal to or greater than today.',
+  errorFechaRevision: 'Review date must be exactly 1 year after release date.',
+  errorCargarProducto: 'Could not load product for editing.',
+  errorCrearProducto: 'An error occurred while creating the product.',
+  errorActualizarProducto: 'An error occurred while updating the product.',
 };

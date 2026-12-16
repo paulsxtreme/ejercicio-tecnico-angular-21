@@ -37,10 +37,13 @@ h1{
     }
   }
 
-/* Buscador */
 .search-bar {
   margin: 0;
   width: auto;
+}
+
+.outer-container {
+  margin-top: 32px;
 }
 
 .search-bar input {

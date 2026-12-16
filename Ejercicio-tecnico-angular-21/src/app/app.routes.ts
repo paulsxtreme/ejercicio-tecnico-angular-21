@@ -1,19 +1,18 @@
-import { Routes } from '@angular/router';
-import { AgregarComponent } from './components/agregarDatos/agregar.component';
+import { ProductFormComponent } from './components/products-form/product-form.component';
 import { ProductTableComponent } from './components/product-table/product-table.component';
-import { Head } from 'rxjs';
-import { ProductComponent } from './pages/product/product.component';
-import { EditarComponent } from './components/editarDatos/editar.component';
-
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-    {
-        path: '', component: ProductTableComponent
-    },
-    {
-        path: 'agregar' , component: AgregarComponent
-    },
-    {
-        path: 'editar/:id' , component: EditarComponent
-    }
+  {
+    path: '',
+    component: ProductTableComponent,
+  },
+  {
+    path: 'agregar',
+    component: ProductFormComponent,
+  },
+  {
+    path: 'editar/:id',
+    component: ProductFormComponent,
+  },
 ];
