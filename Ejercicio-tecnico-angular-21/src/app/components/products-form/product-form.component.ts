@@ -16,6 +16,7 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Product } from '../../models/product.model';
 import { ProductApiService } from '../../services/product-api.service';
 import { ProductMapper } from '../../mappers/product.mapper';
@@ -149,10 +150,8 @@ export class ProductFormComponent implements OnInit {
 
     peticion$.subscribe({
       next: () => this.router.navigate(['/']),
-      error: () => {
-        this.errorMensaje = this.isEditMode
-  ? this.traduccion.obtener('errorActualizarProducto')
-  : this.traduccion.obtener('errorCrearProducto');
+      error: (error: unknown) => {
+        this.errorMensaje = this.resolverErrorBackend(error);
       },
     });
   }
@@ -203,6 +202,51 @@ export class ProductFormComponent implements OnInit {
         this.router.navigate(['/']);
       },
     });
+  }
+
+  /**
+   * Construye un mensaje de error legible a partir de la respuesta HTTP del BFF.
+   */
+  private resolverErrorBackend(error: unknown): string {
+    const mensajeBase = this.isEditMode
+      ? this.traduccion.obtener('errorActualizarProducto')
+      : this.traduccion.obtener('errorCrearProducto');
+
+    if (!(error instanceof HttpErrorResponse)) {
+      return mensajeBase;
+    }
+
+    if (error.status === 400) {
+      const detalle = this.extraerDetalleValidacion(error.error);
+      return detalle
+        ? `${mensajeBase} (400): ${detalle}`
+        : `${mensajeBase} (400): Revisa los campos del formulario (el servicio puede exigir al menos 6 caracteres en el nombre).`;
+    }
+
+    if (error.status === 404) {
+      return `${mensajeBase} (404).`;
+    }
+
+    return mensajeBase;
+  }
+
+  /**
+   * Extrae mensaje y errores de validación si el cuerpo del error es un objeto.
+   */
+  private extraerDetalleValidacion(cuerpoError: unknown): string {
+    if (typeof cuerpoError !== 'object' || cuerpoError === null) {
+      return '';
+    }
+
+    const registro = cuerpoError as Record<string, unknown>;
+    const mensaje = typeof registro['message'] === 'string' ? registro['message'] : '';
+    const errors = registro['errors'];
+
+    if (Array.isArray(errors) && errors.length > 0) {
+      return `${mensaje} ${JSON.stringify(errors)}`.trim();
+    }
+
+    return mensaje;
   }
 
   /**
