@@ -115,7 +115,7 @@ El proyecto utiliza **Jest** con `ts-jest` y `setup-jest.ts` (configurado en `je
 
   Ejecutar un spec específico:
 
-Bash
+```Bash
 npm test -- header.component.spec.ts
 Ejecutar con reporte de cobertura:
 
