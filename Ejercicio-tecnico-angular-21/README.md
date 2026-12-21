@@ -112,7 +112,7 @@ El proyecto utiliza **Jest** con `ts-jest` y `setup-jest.ts` (configurado en `je
 - Ejecutar toda la suite:
   ```bash
   npm test
-
+  ```
   Ejecutar un spec específico:
 
 ```Bash
