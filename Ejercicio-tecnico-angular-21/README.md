@@ -116,10 +116,10 @@ El proyecto utiliza **Jest** con `ts-jest` y `setup-jest.ts` (configurado en `je
   Ejecutar un spec específico:
 
 ```Bash
-npm test -- app.component.spec.ts
-npm test -- header.component.spec.ts
-npm test -- header.component.spec.ts
-npm test -- header.component.spec.ts
+app.component.spec.ts
+header.component.spec.ts
+product-table.component.spec.ts
+product-form.component.spec.ts
 ```
 Ejecutar con reporte de cobertura:
 
