@@ -105,3 +105,21 @@ npm start
 | Fecha Revisión | Requerida, = fecha liberación + 1 año |
 
 
+## 🧪 Pruebas Unitarias (Jest)
+
+El proyecto utiliza **Jest** con `ts-jest` y `setup-jest.ts` (configurado en `jest.config.ts` y `tsconfig.spec.json`).
+
+- Ejecutar toda la suite:
+  ```bash
+  npm test
+
+  Ejecutar un spec específico:
+
+Bash
+npm test -- header.component.spec.ts
+Ejecutar con reporte de cobertura:
+
+Bash
+npm run test:coverage
+
+
