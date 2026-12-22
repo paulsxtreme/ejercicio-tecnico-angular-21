@@ -73,7 +73,7 @@ El proyecto implementa los siguientes diseños:
 ## 📦 Instalación y Ejecución
 
 ### 1. Backend (`http://localhost:3002`)
-Abre una terminal en la carpeta del backend, instala dependencias y arranca el servidor en modo desarrollo[cite: 16]:
+Abre una terminal en la carpeta del backend, instala dependencias y arranca el servidor en modo desarrollo:
 
 ```bash
 npm install
