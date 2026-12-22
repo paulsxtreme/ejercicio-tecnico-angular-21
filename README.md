@@ -125,5 +125,11 @@ Ejecutar con reporte de cobertura:
 
 ```Bash
 npm run test:coverage
+```
+Respaldo (solo si faltan dependencias al instalar):
+
+```Bash
+npm install -D jest ts-jest @types/jest
+npm install -D jest-environment-jsdom
 
 
